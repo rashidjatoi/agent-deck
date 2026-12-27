@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "A desktop terminal and editor with a live view of Claude Code and its agents",
+  "author": "Rashid Ali (https://github.com/rashidjatoi)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rashidjatoi/agent-deck.git"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",

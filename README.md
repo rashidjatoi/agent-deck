@@ -18,6 +18,7 @@ A Windows desktop workspace for [Claude Code](https://claude.com/claude-code). I
 - [Data and privacy](#data-and-privacy)
 - [Development](#development)
 - [Troubleshooting](#troubleshooting)
+- [Author and license](#author-and-license)
 
 ## Features
 
@@ -155,6 +156,12 @@ Claude Code's log format is not a public interface, so a future update may requi
 
 **`npm install` reports "Cannot find native binding"**
 Install the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist), then run `npm install` again.
+
+## Author and license
+
+Created and owned by **Rashid Ali** ([@rashidjatoi](https://github.com/rashidjatoi)).
+
+Copyright © 2026 Rashid Ali. Released under the [MIT License](LICENSE): you may use, change and share it, as long as you keep the copyright and license notice.
 
 ---
 

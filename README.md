@@ -1,91 +1,149 @@
 # Agent Deck
 
-A desktop terminal and code editor with a live view of Claude Code and its agents.
+A Windows desktop workspace for [Claude Code](https://claude.com/claude-code). It combines terminals, a code editor, a live view of Claude and its agents, and a searchable memory of past sessions.
 
-## Set up
+![Agent Deck showing the memory list, the terminal area and the live agent view](docs/screenshot.png)
 
-You need Windows 10 or 11, [Node.js](https://nodejs.org), [Git](https://git-scm.com) and [Claude Code](https://claude.com/claude-code).
+*Shown with sample data.*
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Session memory](#session-memory)
+- [Agent states](#agent-states)
+- [Data and privacy](#data-and-privacy)
+- [Development](#development)
+- [Troubleshooting](#troubleshooting)
+
+## Features
+
+| Area | Description |
+|---|---|
+| **Terminals** | PowerShell, Command Prompt, Git Bash and Claude Code, in tabs or tiled side by side |
+| **Editor** | Monaco-based editing, project-wide search, and Git changes, staging and commits |
+| **Agent view** | Every step Claude and its agents take, with results, changed files and token counts |
+| **Session memory** | All past Claude Code sessions, newest first and by project, ready to resume |
+| **Usage** | Plan limits, and tokens by day, model and agent |
+| **Access** | Connected services, tools, permission rules, skills and working folders for the current chat |
+| **Commands** | One-click Claude, Git, Flutter, Node.js and Docker commands, project scripts and custom buttons |
+| **Voice** | Dictation through Claude Code's `/voice`, with optional reading aloud and hands-free mode |
+| **Appearance** | Nine themes, custom terminal colors, adjustable text size and a choice of agent characters |
+
+## Requirements
+
+- Windows 10 or 11
+- [Node.js](https://nodejs.org) with npm
+- [Git](https://git-scm.com)
+- [Claude Code](https://claude.com/claude-code), installed and signed in
+
+## Installation
 
 ```powershell
-git clone <this repository's address> agent-deck
+git clone https://github.com/rashidjatoi/agent-deck.git
 cd agent-deck
 npm install
 npm start
 ```
 
-To add **Open in Agent Deck** to File Explorer and the `deck` command, run:
+### File Explorer and command line (optional)
+
+This adds **Open in Agent Deck** to the File Explorer right-click menu and a `deck` command, for the current Windows user only:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\open-anywhere.ps1
 ```
 
-## Open a folder
+Run it again with `-Remove` to undo both.
 
-**Start it:** run `npm start`, or double-click **Agent Deck** on the desktop if you made a shortcut.
+## Usage
 
-**Open any folder:**
-- In File Explorer, right-click a folder, or the empty space inside one, and choose **Open in Agent Deck**. On Windows 11 it is under **Show more options**.
-- In PowerShell or Command Prompt, type `deck` for the current folder or `deck "D:\some folder"` for another.
-- In the app, click the folder name at the top left.
+Open a project in any of these ways. Each folder gets its own window.
 
-Each folder gets its own window. To add or remove the right-click option and the command, run `scripts\open-anywhere.ps1` (add `-Remove` to undo).
+- **In the app:** click the folder name at the top left.
+- **In File Explorer:** right-click a folder and choose **Open in Agent Deck**. On Windows 11 it is under **Show more options**.
+- **In a terminal:** run `deck` for the current folder, or `deck "D:\path\to\project"` for another.
 
-## What it does
+Then choose **Start Claude** to begin a chat, or **Past sessions** to return to an earlier one.
 
-- **Terminals:** PowerShell, Command Prompt, Git Bash and Claude, in tabs or tiled side by side
-- **Live bar:** the line above the terminal shows what Claude and each busy agent are doing right now
-- **Office view:** Claude and its agents drawn as people at desks: typing, finished, waiting, or asking for help
-- **Characters:** agents appear as cartoon tech leaders (Mark, Elon, Bill and others) with their real task underneath. Change the style under Themes and settings.
-- **Connections and access:** connected services, tools, permission rules, skills and working folders for the chat you are watching
-- **Memory:** every past Claude session on this PC, newest first, with its project and where you left off. **Resume** carries on with that chat, **Read** shows its memory, and **Use here** points the chat you have open to it.
-- **Usage:** your plan limits, tokens per day and model, and what each agent in the chat has written
-- **Agents panel:** every step Claude and its agents take, whether each step worked, files changed, and tokens written
-- **Editor:** open, edit and save files, with search across the project and Git changes and commits
-- **Commands:** every Claude command from the official list, plus one-click Claude, Git, Flutter, Node and Docker commands, plus the scripts found in your project and your own buttons
-- **Voice:** click Talk (or Ctrl+Shift+Space) to speak to Claude, have replies read aloud, or go hands-free. Listening uses Claude Code's own `/voice`, which sends your recording to Anthropic to turn it into text. Reading aloud happens on this PC.
-- **Colors:** the Colors button above the terminal changes the theme, terminal color, text color and text size
-- **Themes:** Twilight, Ember, Tide, Phosphor, Arcade, Fjord, Carbon, Paper, Blossom
-
-## Shortcuts
+### Keyboard shortcuts
 
 | Keys | Action |
 |---|---|
-| Ctrl+P | Open a file |
-| Ctrl+Shift+P | All commands |
-| Ctrl+Shift+T | New terminal |
-| Ctrl+Shift+Space | Talk to Claude |
-| Ctrl+Shift+M | Memory of all sessions |
-| Ctrl+S | Save |
-| Ctrl+F | Find in terminal or file |
-| Ctrl+B / Ctrl+J | Side panel / Agents panel |
-| Ctrl+= / Ctrl+- | Text size |
-| Shift+Enter | New line in Claude |
+| `Ctrl+P` | Open a file |
+| `Ctrl+Shift+P` | Show all commands |
+| `Ctrl+Shift+T` | New terminal |
+| `Ctrl+Shift+M` | Session memory |
+| `Ctrl+Shift+E` / `F` / `G` | Files / Search / Source control |
+| `Ctrl+Shift+Space` | Talk to Claude |
+| `Ctrl+S` | Save |
+| `Ctrl+F` | Find in the terminal or file |
+| `Ctrl+B` / `Ctrl+J` | Show or hide the side panel / Agents panel |
+| `Ctrl+=` / `Ctrl+-` | Increase / decrease text size |
+| `Shift+Enter` | New line in Claude |
 
-## What the agent states mean
+## Session memory
+
+Agent Deck keeps a readable record of each Claude Code session, including where the work left off.
+
+- **Resume** reopens the original chat in its project folder.
+- **Start from memory** replaces **Resume** when Claude has deleted the original chat. It starts a new chat from the saved record.
+- **Read** opens the full record.
+- **Use here** points the current Claude chat to that record.
+
+Records are stored in `%USERPROFILE%\AgentDeckMemory`. `INDEX.md` lists every session, and each session has its own Markdown file. They update every minute while the app is open.
+
+Claude is told about this folder when it is started from Agent Deck. In any other terminal, ask it to read `AgentDeckMemory\INDEX.md` in your user folder.
+
+## Agent states
 
 | State | Meaning |
 |---|---|
-| working | Using a tool or thinking |
-| waiting | Claude has finished its turn and it is your move |
-| finished | The agent has given its final answer |
-| check | One step has had no result for 3 minutes: slow, or waiting for your approval |
-| failing | 3 or more steps failed in a row |
-| stopped | You stopped it, or nothing has happened for 5 minutes |
+| **Working** | Using a tool or thinking |
+| **Waiting** | Claude has finished its turn and is waiting for you |
+| **Finished** | The agent has given its final answer |
+| **Check** | A step has had no result for 3 minutes: it is slow or needs approval |
+| **Failing** | Three or more steps failed in a row |
+| **Stopped** | You stopped it, or there has been no activity for 5 minutes |
 
-These come from Claude Code's own log in `.claude\projects` in your user folder, which this app only reads.
-They show whether steps ran without errors. They cannot tell you that the result is correct, so still check the work.
-The log format is not an official interface, so a future Claude Code update could need a change in `src/session-model.js`.
+States show whether steps ran without errors. They do not confirm that the result is correct.
 
-## Where the memory is kept
+## Data and privacy
 
-In `AgentDeckMemory` in your user folder. `INDEX.md` lists every session, and each session has its own file. It is updated every minute while Agent Deck is open, and catches up when you start it.
-A memory holds your messages, Claude's last message, its summaries, the to-do list and the files changed. It stays on this PC, and stays after Claude deletes its own old chat logs. If you typed a password into a chat, it can be in there too.
-Claude started from Agent Deck is told about this folder. In any other terminal, ask Claude to read `AgentDeckMemory\INDEX.md` in your user folder.
+- Claude Code's logs in `%USERPROFILE%\.claude\projects` are only read, never changed.
+- Session records stay on your PC. They contain your messages, so they can include anything sensitive you typed into a chat. When Claude reads a record, its text is sent to Anthropic like any other message.
+- Records remain after Claude Code deletes its own logs. Delete the files in `AgentDeckMemory` to remove them. A record is created again if its original log still exists.
+- Dictation is handled by Claude Code, which sends the recording to Anthropic. Reading aloud uses the voices installed in Windows.
 
-## Tests
+## Development
 
-`npm test` checks the logic. `npm run smoke` opens real windows with sample data and tests them, in parts that run side by side. `npm run smoke -- memory` runs one part.
+| Command | Purpose |
+|---|---|
+| `npm start` | Run the app |
+| `npm test` | Run the logic tests |
+| `npm run smoke` | Test the real app windows with sample data |
+| `npm run smoke -- memory` | Run one part: `terminal`, `editor`, `windows`, `memory` or `views` |
 
-## If `npm install` cannot unpack Electron
+```text
+main.js      Electron main process: windows, terminals and settings
+preload.js   The limited bridge between the window and the main process
+renderer/    User interface
+src/         Session logs, memory, usage, access and workspace logic
+scripts/     Windows integration
+test/        Logic and window tests
+```
 
-"Cannot find native binding" means Windows is missing the Microsoft Visual C++ runtime. Install it from Microsoft, then run `npm install` again.
+Built with [Electron](https://www.electronjs.org), [xterm.js](https://xtermjs.org), [Monaco Editor](https://microsoft.github.io/monaco-editor/) and [node-pty](https://github.com/microsoft/node-pty).
+
+Claude Code's log format is not a public interface, so a future update may require changes to `src/session-model.js` and `src/memory.js`.
+
+## Troubleshooting
+
+**`npm install` reports "Cannot find native binding"**
+Install the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist), then run `npm install` again.
+
+---
+
+Agent Deck is an independent project and is not affiliated with or endorsed by Anthropic.

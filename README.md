@@ -9,6 +9,7 @@ A Windows desktop workspace for [Claude Code](https://claude.com/claude-code). I
 ## Contents
 
 - [Features](#features)
+- [Themes](#themes)
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -31,6 +32,16 @@ A Windows desktop workspace for [Claude Code](https://claude.com/claude-code). I
 | **Commands** | One-click Claude, Git, Flutter, Node.js and Docker commands, project scripts and custom buttons |
 | **Voice** | Dictation through Claude Code's `/voice`, with optional reading aloud and hands-free mode |
 | **Appearance** | Nine themes, custom terminal colors, adjustable text size and a choice of agent characters |
+
+## Themes
+
+Choose a theme with the **Colors** button above the terminal. Select a picture to see it full size.
+
+| | | |
+|:---:|:---:|:---:|
+| [![Twilight theme](docs/themes/twilight.png)](docs/themes/twilight.png)<br>**Twilight** (default) | [![Ember theme](docs/themes/ember.png)](docs/themes/ember.png)<br>**Ember** | [![Tide theme](docs/themes/tide.png)](docs/themes/tide.png)<br>**Tide** |
+| [![Phosphor theme](docs/themes/phosphor.png)](docs/themes/phosphor.png)<br>**Phosphor** | [![Arcade theme](docs/themes/arcade.png)](docs/themes/arcade.png)<br>**Arcade** | [![Fjord theme](docs/themes/fjord.png)](docs/themes/fjord.png)<br>**Fjord** |
+| [![Carbon theme](docs/themes/carbon.png)](docs/themes/carbon.png)<br>**Carbon** | [![Paper theme](docs/themes/paper.png)](docs/themes/paper.png)<br>**Paper** | [![Blossom theme](docs/themes/blossom.png)](docs/themes/blossom.png)<br>**Blossom** |
 
 ## Requirements
 
@@ -125,6 +136,7 @@ States show whether steps ran without errors. They do not confirm that the resul
 | `npm test` | Run the logic tests |
 | `npm run smoke` | Test the real app windows with sample data |
 | `npm run smoke -- memory` | Run one part: `terminal`, `editor`, `windows`, `memory` or `views` |
+| `npm run smoke -- gallery` | Take the theme pictures. Set `DECK_SHOTS` to the folder to save them in |
 
 ```text
 main.js      Electron main process: windows, terminals and settings

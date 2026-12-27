@@ -66,6 +66,17 @@ exports.run = async ({ app, win, settings, windows, openTarget }) => {
     await shot('1-welcome');
     await js(`switchFolder(await call('folder:recent', ${JSON.stringify(proj)}))`);
     check('chat loaded', await wait("latest"));
+    // Pictures of every theme for the README. Runs only when asked for by name.
+    if (process.env.DECK_SMOKE_PART === 'gallery') {
+      await wait("document.querySelector('#sideBody .item.dir')");
+      await js("[...document.querySelectorAll('#sideBody .item.dir')].find(b=>b.textContent==='src').click(); await openFile('src\\\\cart.js')");
+      check('editor is drawn', await wait("document.querySelector('.monaco-editor .view-lines')?.textContent.includes('total')", 25000));
+      for (const t of await js('return Object.keys(THEMES)')) {
+        await js(`setTheme('${t}'); document.getElementById('toasts').replaceChildren(); document.activeElement.blur()`);
+        await shot(`theme-${t}`);
+      }
+      check('every theme has a picture', (await js('return Object.keys(THEMES)')).every((t) => fs.existsSync(path.join(shots, `theme-${t}.png`))));
+    }
     if (part('views')) {
     check('files listed', await wait("[...document.querySelectorAll('#sideBody .item')].some(b=>b.textContent==='package.json')"));
     check('all 4 agents drawn', await wait("document.querySelectorAll('#stage .node').length===4"));

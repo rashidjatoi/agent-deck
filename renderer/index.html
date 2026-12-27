@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'">
+<title>Agent Deck</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/node_modules/@xterm/xterm/css/xterm.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="titlebar">
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 4 5M12 12l8-7M12 12v9"/><circle cx="12" cy="12" r="3.6"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/></svg>
+  <button id="folderBtn" class="plain" title="Open a folder">Open folder</button>
+  <button id="paletteBtn" title="Commands (Ctrl+Shift+P)"><span>Search files and commands</span><kbd>Ctrl P</kbd></button>
+  <button id="agentsToggle" class="plain" title="Show or hide agents (Ctrl+J)">Agents</button>
+</header>
+<main id="shell">
+  <nav id="activity" aria-label="Views"></nav>
+  <aside id="side"><div class="head"><h2 id="sideTitle"></h2><div id="sideTools"></div></div><div id="sideBody"></div></aside>
+  <div class="grip v" id="gripSide"></div>
+  <section id="center">
+    <div id="editorArea" hidden>
+      <div class="tabs" id="editorTabs" role="tablist"></div>
+      <div id="editor"></div>
+    </div>
+    <div class="grip h" id="gripEditor" hidden></div>
+    <div id="termArea">
+      <div class="tabs"><div id="termTabs" role="tablist"></div>
+        <div class="tools">
+          <button id="newTerm" title="New terminal (Ctrl+Shift+T)">+ Terminal</button>
+          <button id="newClaude" class="primary" title="Start Claude in this folder">Start Claude</button>
+          <button id="talkBtn" title="Speak to Claude (Ctrl+Shift+Space)" aria-pressed="false">Talk</button>
+          <button id="voiceBtn" title="Reading aloud and hands-free" aria-expanded="false" aria-controls="voicePop">Voice options</button>
+          <button id="colorBtn" title="Themes, terminal colour and text colour" aria-expanded="false" aria-controls="colorPop">Colors</button>
+          <button id="tileBtn" title="See all terminals side by side" aria-pressed="false">Tile</button>
+        </div>
+      </div>
+      <div id="now" aria-label="What Claude is doing now" hidden></div>
+      <div id="voicePop" role="dialog" aria-label="Talk with Claude" hidden></div>
+      <div id="colorPop" role="dialog" aria-label="Terminal colors" hidden></div>
+      <div id="findBar" hidden><input id="findInput" placeholder="Find in terminal" aria-label="Find in terminal"><button id="findPrev">Previous</button><button id="findNext">Next</button><button id="findClose">Close</button></div>
+      <div id="terms"><div id="welcome"></div></div>
+      <div id="stripRow"><button id="allCmds" class="primary">All commands</button><div id="strip" tabindex="0" aria-label="Quick commands"></div></div>
+    </div>
+  </section>
+  <div class="grip v" id="gripAgents"></div>
+  <aside id="agents">
+    <div class="head"><h2>Agents</h2><label class="check"><input type="checkbox" id="follow" checked> Follow newest</label></div>
+    <select id="sessionPick" aria-label="Claude chat to watch"></select>
+    <div id="live"></div>
+    <div id="stageWrap"><svg id="stage" viewBox="0 0 380 146" role="img" aria-label="Claude and its agents"></svg></div>
+    <div id="agentList" role="tablist" aria-label="Agents"></div>
+    <div id="agentInfo"></div>
+    <div id="agentTabs" role="tablist"></div>
+    <div id="agentBody" tabindex="0"></div>
+  </aside>
+</main>
+<footer id="status"></footer>
+<div id="overlay" hidden><div id="palette" role="dialog" aria-label="Commands"><input id="paletteInput" aria-label="Search"><div id="paletteList" role="listbox"></div></div></div>
+<dialog id="ask"><form method="dialog"><h3 id="askTitle"></h3><p id="askText"></p><input id="askInput" hidden><div class="row"><button value="no" type="button" id="askNo">Cancel</button><button value="yes" class="primary" id="askYes"></button></div></form></dialog>
+<div id="toasts" role="status"></div>
+<script src="/node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="/node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="/node_modules/@xterm/addon-search/lib/addon-search.js"></script>
+<script src="/node_modules/@xterm/addon-web-links/lib/addon-web-links.js"></script>
+<script src="/node_modules/monaco-editor/min/vs/loader.js"></script>
+<script src="themes.js"></script>
+<script src="commands.js"></script>
+<script src="claude-commands.js"></script>
+<script src="office.js"></script>
+<script src="app.js"></script>
+<script src="voice.js"></script>
+</body>
+</html>
